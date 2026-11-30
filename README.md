@@ -18,11 +18,26 @@ Projeto de CNN da disciplina **Machine Learning e Deep Learning (CC6NA 2026.2)**
 
 | Parte | Notebook | Código | Executado com GPU (saídas salvas) |
 |---|---|---|---|
-| 1 · Arquitetura e narrativa | [`01_equipe_dataset_arquitetura.ipynb`](notebooks/01_equipe_dataset_arquitetura.ipynb) | ✅ pronto | ⏳ falta |
-| 2 · Dados e base congelada | [`02_dados_e_base_congelada.ipynb`](notebooks/02_dados_e_base_congelada.ipynb) | ✅ pronto | ⏳ falta |
-| 3 · Fine-tuning, avaliação e explicabilidade | [`03_fine_tuning_e_avaliacao.ipynb`](notebooks/03_fine_tuning_e_avaliacao.ipynb) | ✅ pronto | ⏳ falta |
+| 1 · Arquitetura e narrativa | [`01_equipe_dataset_arquitetura.ipynb`](notebooks/01_equipe_dataset_arquitetura.ipynb) | ✅ pronto | ✅ (não precisa de GPU) |
+| 2 · Dados e base congelada | [`02_dados_e_base_congelada.ipynb`](notebooks/02_dados_e_base_congelada.ipynb) | ✅ pronto | ✅ Colab T4, com análises |
+| 3 · Fine-tuning, avaliação e explicabilidade | [`03_fine_tuning_e_avaliacao.ipynb`](notebooks/03_fine_tuning_e_avaliacao.ipynb) | ✅ pronto | ✅ Colab T4, com análises |
+| **Notebook final único** (1 + 2 + 3) | [`notebook_final.ipynb`](notebooks/notebook_final.ipynb) | ✅ | ✅ saídas da execução acima |
 
-Os notebooks 02 e 03 foram testados de ponta a ponta em CPU com um dataset sintético pequeno (`SMOKE_TEST=1`): todas as células executam. **Ainda não há resultados reais**, porque nenhum notebook foi rodado no dataset completo.
+Os três notebooks foram executados no Google Colab (GPU T4) em 29–30/11, do início ao fim e em ordem, e estão salvos com as saídas.
+
+## Resultados
+
+| Condição | Parâmetros treináveis | Épocas (melhor) | Tempo | F1-macro val. | Acurácia val. | **F1-macro teste** | Acurácia teste |
+|---|---|---|---|---|---|---|---|
+| Base congelada | 35.351 (0,1%) | 14 (10) | 25 min | 0,840 | 0,855 | 0,844 | 0,859 |
+| **Estratégia A** — topo, etapa única (**recomendado**) | 16,4 M (39,9%) | 20 (19) | 39 min | **0,878** | **0,892** | **0,888** | **0,898** |
+| Estratégia B — progressivo, lr menor nos blocos | 37,0 M (89,8%) | 13 (9) | 27 min | 0,876 | 0,887 | 0,886 | 0,897 |
+
+- **Dados:** 13.711 imagens, nenhuma ilegível; 87 removidas por estarem em classes diferentes e 30 duplicatas exatas → 13.594 imagens, 23 classes; treino 9.515, validação 2.039, teste 2.040.
+- **Modelo recomendado:** estratégia A, escolhida pela regra definida antes do teste (maior F1-macro na validação). A × B é praticamente empate (0,003); B tem a menor loss de validação.
+- **Ganhos do fine-tuning:** nas classes de recife (Octopus +0,16, Seahorse +0,13, Clams +0,12, Nudibranchs +0,12 em A). Crabs: F1 0,987 na base, 0,968 em A e 0,987 em B.
+- **Imagem da internet:** foto de *Carcinus maenas* (Hans Hillewaert, Wikimedia Commons, CC BY-SA 2.5) → **Crabs, probabilidade 1,00**, com o Grad-CAM sobre a carapaça.
+- **Limitações vistas nos resultados:** rótulos errados no dataset (vários erros persistentes e “confiantes” são o rótulo que está errado, confirmado pelo Grad-CAM) e possíveis fotos quase duplicadas entre os conjuntos, que o MD5 não detecta.
 
 ## Cronograma
 
@@ -62,8 +77,8 @@ Notebook: [`notebooks/01_equipe_dataset_arquitetura.ipynb`](notebooks/01_equipe_
 - [x] Diferencial da v4 em relação à v3 e por que não a Inception-ResNet-v2; por que PyTorch + `timm` (o Keras não tem a v4)
 - [x] Referências completas (8)
 - [ ] **Declaração de uso de IA Generativa** (ferramenta, finalidade, extensão da contribuição, como foi validado) — ainda não está em nenhum notebook
-- [ ] Montar o **notebook final único** juntando as partes (todas as células executando em ordem, com saídas)
-- [ ] Slides (narrativa, não código) e roteiro da apresentação de 12 min
+- [x] Montar o **notebook final único** juntando as partes (`notebooks/notebook_final.ipynb`)
+- [x] Slides (narrativa, não código) com speaker notes indicando quem fala cada parte
 
 Figuras em `docs/`: `inception_v4_macro.png` (visão macro) e `inception_v4_modulo_A.png` (módulo Inception-A).
 
@@ -83,9 +98,9 @@ Notebook: [`notebooks/02_dados_e_base_congelada.ipynb`](notebooks/02_dados_e_bas
 - [x] Análise visual preliminar de acertos e erros → `val_preds_base_congelada.csv`
 - [x] Modelo de referência salvo com pesos, classes e pré-processamento, e conferido ao recarregar → `modelo_base_congelada.pt`
 - [x] Correção: a coluna `erro` da inspeção é sempre criada (antes dava `KeyError` quando nenhuma imagem era ilegível)
-- [ ] **Rodar no Colab com GPU** (`USE_DRIVE = True`) e salvar o notebook com as saídas
-- [ ] Escrever a análise das curvas e dos erros com os resultados reais
-- [ ] Subir `modelo_base_congelada.pt` no Drive da equipe e colocar o link aqui
+- [x] **Rodar no Colab com GPU** e salvar o notebook com as saídas
+- [x] Escrever a análise das curvas e dos erros com os resultados reais
+- [x] `modelo_base_congelada.pt` salvo no Drive (`MyDrive/cnn-inceptionv4-sea-animals/artifacts`) — compartilhar a pasta com a equipe
 - [x] Target explícito na seção 1 e análise 19 × 23 classes na seção 2.4 (decisão atual: **23**; confirmar com a equipe)
 - [x] Acompanhamento da classe *Crabs* na base congelada (seção 3.3)
 - [x] No Colab, os artefatos vão para o Drive automaticamente (mesmo caminho que o notebook 03 lê)
@@ -103,9 +118,9 @@ Parte de `split.csv` e de **cópias** de `modelo_base_congelada.pt`, com as mesm
 - [x] **Grad-CAM** (implementado com hooks, sem dependência extra) nas mesmas imagens nos três modelos, camada `model.features[-1]` (último Inception-C)
 - [x] Modelo recomendado escolhido **pela validação** (maior F1-macro; empate < 0,002 → o mais simples); só então os três no **teste** → `resultados_teste.csv`
 - [x] `modelo_recomendado.pt` salvo, carregado sem retreinar e conferido; previsão numa imagem externa com Grad-CAM e top-5
-- [ ] **Rodar no Colab com GPU** depois da parte 2 e salvar com as saídas
-- [ ] Escolher a **imagem da internet** (preencher `IMG_URL`, `IMG_FONTE`, `CLASSE_ESPERADA` na seção 9)
-- [ ] Escrever as análises marcadas com *(escrever/completar com os resultados reais)*
+- [x] **Rodar no Colab com GPU** depois da parte 2 e salvar com as saídas
+- [x] **Imagem da internet:** *Carcinus maenas* (Wikimedia Commons), classe esperada Crabs
+- [x] Escrever as análises com os resultados reais
 
 ### Estratégias de fine-tuning
 
@@ -149,11 +164,9 @@ Estrutura da `features` no `timm`: `0–2` stem, `3–5` Mixed, `6–9` Inceptio
 
 1. **19 ou 23 classes?** A planilha validada diz 19, mas o dataset tem 23 pastas e as ~13,7 mil imagens correspondem às 23. Decisão atual no código: **manter as 23** (argumentos na seção 2.4 do notebook 02). Confirmar com a equipe e avisar a professora da diferença; para usar 19, preencher `CLASSES_EXCLUIR`.
 2. **"Foco em caranguejos / espécie de caranguejo".** Já tratado no notebook 01 (target = tipo de animal; Crabs com acompanhamento específico). Confirmar que a descrição na planilha e nos slides está coerente com isso.
-3. **Declaração de uso de IA Generativa** no notebook final.
-4. **Rodar tudo no Colab com GPU**, na ordem 01 → 02 → 03, e escrever as análises com os resultados reais.
-5. Imagem da internet para a seção 9 do notebook 03.
-6. Notebook final único, slides e roteiro da apresentação.
-7. Conferir com a lauda a numeração das etapas citada nos notebooks (o 01 diz "4 em diante" para o notebook 03).
+3. **Declaração de uso de IA Generativa:** será um arquivo separado, feito no final, cobrindo o projeto inteiro.
+4. **Entrega no Classroom (30/11):** notebook final, slides e modelo salvo (`modelo_recomendado.pt`, no Drive — ~165 MB, fora do git).
+5. Conferir com a lauda a numeração das etapas citada nos notebooks (o 01 diz "4 em diante" para o notebook 03).
 
 ## Como rodar
 
@@ -171,6 +184,7 @@ notebooks/
   01_equipe_dataset_arquitetura.ipynb  # parte 1 (etapa 1 da lauda)
   02_dados_e_base_congelada.ipynb      # parte 2 (etapas 2 e 3)
   03_fine_tuning_e_avaliacao.ipynb     # parte 3 (fine-tuning, comparação, Grad-CAM, teste, modelo final)
+  notebook_final.ipynb                 # entrega: as três partes num notebook só, com as saídas
 docs/
   inception_v4_macro.png               # diagrama macro da arquitetura
   inception_v4_modulo_A.png            # diagrama do módulo Inception-A
