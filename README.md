@@ -13,6 +13,8 @@ Projeto de CNN da disciplina **Machine Learning e Deep Learning (CC6NA 2026.2)**
 | Problema | Classificação multiclasse de imagens. Target: **tipo de animal marinho** |
 | Métrica principal | **F1-macro** na validação (regra de seleção nas três condições) |
 | Validação do dataset | ✅ Validado pela professora |
+| Slides | [`docs/Apresentacao_CNN_Inception-v4_Equipe_Inception.pdf`](docs/Apresentacao_CNN_Inception-v4_Equipe_Inception.pdf) |
+| Declaração de uso de IA | [`DECLARACAO_IA.md`](DECLARACAO_IA.md) |
 
 ## Situação atual
 
@@ -164,7 +166,7 @@ Estrutura da `features` no `timm`: `0–2` stem, `3–5` Mixed, `6–9` Inceptio
 
 1. **19 ou 23 classes?** A planilha validada diz 19, mas o dataset tem 23 pastas e as ~13,7 mil imagens correspondem às 23. Decisão atual no código: **manter as 23** (argumentos na seção 2.4 do notebook 02). Confirmar com a equipe e avisar a professora da diferença; para usar 19, preencher `CLASSES_EXCLUIR`.
 2. **"Foco em caranguejos / espécie de caranguejo".** Já tratado no notebook 01 (target = tipo de animal; Crabs com acompanhamento específico). Confirmar que a descrição na planilha e nos slides está coerente com isso.
-3. **Declaração de uso de IA Generativa:** será um arquivo separado, feito no final, cobrindo o projeto inteiro.
+3. **Declaração de uso de IA Generativa:** [`DECLARACAO_IA.md`](DECLARACAO_IA.md) (também no início do notebook final).
 4. **Entrega no Classroom (30/11):** notebook final, slides e modelo salvo (`modelo_recomendado.pt`, no Drive — ~165 MB, fora do git).
 5. Conferir com a lauda a numeração das etapas citada nos notebooks (o 01 diz "4 em diante" para o notebook 03).
 
